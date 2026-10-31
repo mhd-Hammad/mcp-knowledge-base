@@ -11,3 +11,8 @@ wheels/
 
 # Personal learning notes
 LEARNING_NOTES.md
+
+# SQLite database files (runtime data)
+*.db
+*.db-wal
+*.db-shm
