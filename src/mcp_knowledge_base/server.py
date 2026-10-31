@@ -1,9 +1,7 @@
 """MCP server: thin tool layer over the db.py knowledge base."""
 
-from __future__ import annotations
-
 import json
-from typing import Annotated
+from typing import Annotated, Optional
 
 from mcp.server.fastmcp import FastMCP
 from pydantic import Field
@@ -104,6 +102,37 @@ def one_document(doc_id: str) -> str:
     if doc is None:
         return json.dumps({"error": f"No document found with id {doc_id}"})
     return json.dumps(doc, indent=2)
+
+
+# --- Prompts: reusable instruction templates (user-controlled) ---
+
+
+@mcp.prompt()
+def summarize_search(
+    query: Annotated[str, Field(min_length=1, description="Topic to search for")],
+    limit: Annotated[int, Field(ge=1, le=20, description="How many results")] = 5,
+) -> str:
+    """Search the KB and ask the model to summarize the results (data embedded)."""
+    with db.get_connection() as conn:
+        results = db.search_documents(conn, query, limit)
+    if not results:
+        return f"No documents matched '{query}'. Tell the user nothing was found."
+    body = json.dumps(results, indent=2)
+    return (
+        f"Summarize these knowledge base results for '{query}'. "
+        f"Group related points and note any gaps.\n\n{body}"
+    )
+
+
+@mcp.prompt()
+def find_related(
+    topic: Annotated[str, Field(min_length=1, description="Subject to explore")],
+) -> str:
+    """Instruct the model to find related documents using the search tool."""
+    return (
+        f"Use the search_documents tool to find documents related to '{topic}'. "
+        "Then explain how they connect and suggest what to read first."
+    )
 
 
 if __name__ == "__main__":
