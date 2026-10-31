@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from typing import Annotated
 
 from mcp.server.fastmcp import FastMCP
@@ -82,6 +83,27 @@ def delete_document(
     with db.get_connection() as conn:
         ok = db.delete_document(conn, doc_id)
     return f"Deleted document {doc_id}." if ok else f"No document found with id {doc_id}."
+
+
+# --- Resources: read-only data addressed by URI (app/user-controlled) ---
+
+
+@mcp.resource("kb://documents")
+def all_documents() -> str:
+    """All documents in the knowledge base, as JSON."""
+    with db.get_connection() as conn:
+        docs = db.list_documents(conn)
+    return json.dumps(docs, indent=2)
+
+
+@mcp.resource("kb://documents/{doc_id}")
+def one_document(doc_id: str) -> str:
+    """A single document by id, as JSON. (URI params arrive as strings.)"""
+    with db.get_connection() as conn:
+        doc = db.get_document(conn, int(doc_id))
+    if doc is None:
+        return json.dumps({"error": f"No document found with id {doc_id}"})
+    return json.dumps(doc, indent=2)
 
 
 if __name__ == "__main__":
