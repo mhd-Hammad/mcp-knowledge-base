@@ -135,5 +135,10 @@ def find_related(
     )
 
 
+def main() -> None:
+    """Console entry point. Runs the server over stdio."""
+    mcp.run()
+
+
 if __name__ == "__main__":
-    mcp.run()  # stdio transport
+    main()

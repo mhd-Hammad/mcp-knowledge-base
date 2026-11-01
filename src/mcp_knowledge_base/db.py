@@ -89,7 +89,7 @@ def get_document(conn: sqlite3.Connection, doc_id: int) -> dict | None:
 def list_documents(conn: sqlite3.Connection) -> list[dict]:
     """Return all documents, newest first."""
     rows = conn.execute(
-        "SELECT * FROM documents ORDER BY created_at DESC"
+        "SELECT * FROM documents ORDER BY created_at DESC, id DESC"
     ).fetchall()
     return [dict(r) for r in rows]
 
