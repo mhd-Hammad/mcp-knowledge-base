@@ -25,7 +25,7 @@ Once published, add the server to your MCP host's config. No clone, no paths:
   "mcpServers": {
     "knowledge-base": {
       "command": "uvx",
-      "args": ["mcp-knowledge-base"]
+      "args": ["sqlite-kb-mcp"]
     }
   }
 }
@@ -95,7 +95,7 @@ uv run mcp dev src/mcp_knowledge_base/server.py   # open the MCP Inspector
 To run the server directly over stdio:
 
 ```bash
-uv run mcp-knowledge-base
+uv run sqlite-kb-mcp
 ```
 
 ## Notes and future work

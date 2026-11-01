@@ -2,11 +2,30 @@
 
 from __future__ import annotations
 
+import os
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
-DB_PATH = Path(__file__).parent / "knowledge.db"
+
+def _default_db_path() -> Path:
+    """User-writable DB path. Override with the KB_DB_PATH env var.
+
+    Never stored inside the installed package (site-packages may be read-only).
+    """
+    override = os.environ.get("KB_DB_PATH")
+    if override:
+        return Path(override)
+    if os.name == "nt":
+        base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
+    else:
+        base = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
+    data_dir = base / "sqlite-kb-mcp"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    return data_dir / "knowledge.db"
+
+
+DB_PATH = _default_db_path()
 
 
 def _now() -> str:

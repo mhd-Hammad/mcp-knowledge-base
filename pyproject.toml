@@ -1,5 +1,5 @@
 [project]
-name = "mcp-knowledge-base"
+name = "sqlite-kb-mcp"
 version = "0.1.0"
 description = "A Model Context Protocol server for a SQLite-backed knowledge base with full-text search."
 readme = "README.md"
@@ -28,7 +28,7 @@ Repository = "https://github.com/mhd-Hammad/mcp-knowledge-base"
 Issues = "https://github.com/mhd-Hammad/mcp-knowledge-base/issues"
 
 [project.scripts]
-mcp-knowledge-base = "mcp_knowledge_base.server:main"
+sqlite-kb-mcp = "mcp_knowledge_base.server:main"
 
 [dependency-groups]
 dev = [
@@ -38,3 +38,6 @@ dev = [
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "mcp_knowledge_base"
