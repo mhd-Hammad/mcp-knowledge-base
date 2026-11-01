@@ -16,3 +16,6 @@ LEARNING_NOTES.md
 *.db
 *.db-wal
 *.db-shm
+
+# Build artifacts
+dist/
