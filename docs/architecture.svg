@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="340" fill="#ffffff"/>
+
+  <!-- Host -->
+  <rect x="20" y="70" width="160" height="170" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="100" y="98" text-anchor="middle" font-size="15" font-weight="600" fill="#312e81">MCP Host</text>
+  <text x="100" y="118" text-anchor="middle" font-size="12" fill="#4338ca">Kiro / Claude Desktop</text>
+  <rect x="40" y="145" width="120" height="50" rx="8" fill="#ffffff" stroke="#6366f1"/>
+  <text x="100" y="168" text-anchor="middle" font-size="13" fill="#312e81">MCP client</text>
+  <text x="100" y="185" text-anchor="middle" font-size="11" fill="#6b7280">built into the host</text>
+
+  <!-- Arrow host <-> server -->
+  <line x1="182" y1="170" x2="258" y2="170" stroke="#475569" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="220" y="156" text-anchor="middle" font-size="11" fill="#334155">stdio</text>
+  <text x="220" y="191" text-anchor="middle" font-size="10" fill="#64748b">JSON-RPC 2.0</text>
+
+  <!-- Server -->
+  <rect x="260" y="30" width="280" height="270" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="400" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="#064e3b">server.py</text>
+  <text x="400" y="76" text-anchor="middle" font-size="12" fill="#047857">FastMCP: handshake, schemas, routing</text>
+
+  <rect x="280" y="95" width="240" height="56" rx="8" fill="#ffffff" stroke="#10b981"/>
+  <text x="400" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#064e3b">Tools (6)</text>
+  <text x="400" y="136" text-anchor="middle" font-size="11" fill="#475569">add, search, get, list, update, delete</text>
+
+  <rect x="280" y="161" width="240" height="56" rx="8" fill="#ffffff" stroke="#10b981"/>
+  <text x="400" y="184" text-anchor="middle" font-size="13" font-weight="600" fill="#064e3b">Resources (2)</text>
+  <text x="400" y="202" text-anchor="middle" font-size="11" fill="#475569">kb://documents, kb://documents/{id}</text>
+
+  <rect x="280" y="227" width="240" height="56" rx="8" fill="#ffffff" stroke="#10b981"/>
+  <text x="400" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="#064e3b">Prompts (2)</text>
+  <text x="400" y="268" text-anchor="middle" font-size="11" fill="#475569">summarize_search, find_related</text>
+
+  <!-- Arrow server -> db -->
+  <line x1="542" y1="170" x2="598" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="570" y="156" text-anchor="middle" font-size="10" fill="#64748b">calls</text>
+
+  <!-- db.py -->
+  <rect x="600" y="100" width="140" height="140" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="670" y="132" text-anchor="middle" font-size="15" font-weight="600" fill="#78350f">db.py</text>
+  <text x="670" y="152" text-anchor="middle" font-size="12" fill="#b45309">data layer</text>
+  <text x="670" y="178" text-anchor="middle" font-size="11" fill="#475569">plain Python</text>
+  <text x="670" y="194" text-anchor="middle" font-size="11" fill="#475569">no MCP code</text>
+  <text x="670" y="210" text-anchor="middle" font-size="11" fill="#475569">unit tested</text>
+
+  <!-- Arrow db -> sqlite -->
+  <line x1="742" y1="170" x2="788" y2="170" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="765" y="156" text-anchor="middle" font-size="10" fill="#64748b">SQL</text>
+
+  <!-- SQLite -->
+  <rect x="790" y="85" width="150" height="170" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="865" y="115" text-anchor="middle" font-size="15" font-weight="600" fill="#7f1d1d">SQLite file</text>
+  <text x="865" y="135" text-anchor="middle" font-size="11" fill="#b91c1c">knowledge.db</text>
+  <text x="865" y="165" text-anchor="middle" font-size="11" fill="#475569">documents table</text>
+  <text x="865" y="183" text-anchor="middle" font-size="11" fill="#475569">documents_fts (FTS5)</text>
+  <text x="865" y="201" text-anchor="middle" font-size="11" fill="#475569">triggers keep index</text>
+  <text x="865" y="217" text-anchor="middle" font-size="11" fill="#475569">in sync</text>
+  <text x="865" y="240" text-anchor="middle" font-size="10" fill="#64748b">per-user data dir</text>
+
+  <!-- Footer -->
+  <text x="480" y="326" text-anchor="middle" font-size="12" fill="#475569">The host launches the server as a local subprocess (uvx sqlite-kb-mcp), so nothing is hosted or deployed.</text>
+</svg>
