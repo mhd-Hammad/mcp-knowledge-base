@@ -1,10 +1,20 @@
-# sqlite-kb-mcp
+# mcp-knowledge-base
 
 > **Learning / practice project.** I built this to understand the Model Context Protocol end to end: the protocol, the three primitives, packaging, and publishing. It works and is tested, but it is not production-hardened (no auth, single user, stdio only).
 
 An [MCP](https://modelcontextprotocol.io) server that gives an AI assistant a searchable, persistent knowledge base. Documents live in SQLite and are searched with FTS5 full-text search, ranked by relevance.
 
-Published on PyPI: [`sqlite-kb-mcp`](https://pypi.org/project/sqlite-kb-mcp/)
+## Where it lives
+
+| What | Where |
+|------|-------|
+| Source code | [github.com/mhd-Hammad/mcp-knowledge-base](https://github.com/mhd-Hammad/mcp-knowledge-base) |
+| Package | [pypi.org/project/sqlite-kb-mcp](https://pypi.org/project/sqlite-kb-mcp/) |
+| Runtime | Your own machine, as a local subprocess started by your MCP host |
+
+**It is not deployed or hosted anywhere.** There is no server to call. The package is published to PyPI, and your MCP host downloads and runs it locally over stdio.
+
+The PyPI name is `sqlite-kb-mcp` because `mcp-knowledge-base` was already taken there.
 
 ## Architecture
 
@@ -24,7 +34,7 @@ Published on PyPI: [`sqlite-kb-mcp`](https://pypi.org/project/sqlite-kb-mcp/)
 
 ## Install
 
-Requires [`uv`](https://docs.astral.sh/uv/). Add this to your MCP host config (Kiro: `.kiro/settings/mcp.json`, Claude Desktop: `claude_desktop_config.json`):
+Requires [`uv`](https://docs.astral.sh/uv/). Add this to the config file of any MCP host:
 
 ```json
 {
@@ -42,6 +52,8 @@ The database is stored in your user data directory. Set `KB_DB_PATH` to change i
 ## Develop
 
 ```bash
+git clone https://github.com/mhd-Hammad/mcp-knowledge-base
+cd mcp-knowledge-base
 uv sync
 uv run pytest
 uv run mcp dev src/mcp_knowledge_base/server.py   # MCP Inspector

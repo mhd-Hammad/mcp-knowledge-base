@@ -10,7 +10,7 @@
   <!-- Host -->
   <rect x="20" y="70" width="160" height="170" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
   <text x="100" y="98" text-anchor="middle" font-size="15" font-weight="600" fill="#312e81">MCP Host</text>
-  <text x="100" y="118" text-anchor="middle" font-size="12" fill="#4338ca">Kiro / Claude Desktop</text>
+  <text x="100" y="118" text-anchor="middle" font-size="12" fill="#4338ca">any AI app with MCP</text>
   <rect x="40" y="145" width="120" height="50" rx="8" fill="#ffffff" stroke="#6366f1"/>
   <text x="100" y="168" text-anchor="middle" font-size="13" fill="#312e81">MCP client</text>
   <text x="100" y="185" text-anchor="middle" font-size="11" fill="#6b7280">built into the host</text>
